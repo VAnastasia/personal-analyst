@@ -1,21 +1,9 @@
 <script setup>
 import { computed } from "vue";
 import { Chart as ChartComponent } from "vue-chartjs";
-import {
-  ArcElement,
-  BarElement,
-  CategoryScale,
-  Chart as ChartJS,
-  Filler,
-  Legend,
-  LinearScale,
-  LineElement,
-  PointElement,
-  Title,
-  Tooltip,
-} from "chart.js";
+import { Chart as ChartJS, registerables } from "chart.js";
 
-ChartJS.register(ArcElement, BarElement, CategoryScale, Filler, Legend, LinearScale, LineElement, PointElement, Title, Tooltip);
+ChartJS.register(...registerables);
 
 const props = defineProps({
   config: {
